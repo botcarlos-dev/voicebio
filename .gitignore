@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+pretrained_models/
+results/*.png
+*.wav
+*.flac
+.env
