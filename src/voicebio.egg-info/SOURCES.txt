@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/voicebio/__init__.py
+src/voicebio/audio.py
+src/voicebio/embedder.py
+src/voicebio.egg-info/PKG-INFO
+src/voicebio.egg-info/SOURCES.txt
+src/voicebio.egg-info/dependency_links.txt
+src/voicebio.egg-info/top_level.txt
