@@ -1,0 +1,16 @@
+{
+  "name": "test",
+  "n_trials": 4000,
+  "n_genuine": 2000,
+  "n_impostor": 2000,
+  "EER": 0.022499999999999982,
+  "eer_threshold": 0.3265528678894043,
+  "embed_seconds_per_file": 0.7228891179317436,
+  "threshold_source": "results/dev.json",
+  "operating_point": {
+    "FAR": 0.012,
+    "FRR": 0.0275,
+    "accuracy": 0.98025,
+    "threshold": 0.35288044810295105
+  }
+}

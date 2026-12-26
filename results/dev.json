@@ -1,0 +1,16 @@
+{
+  "name": "dev",
+  "n_trials": 4000,
+  "n_genuine": 2000,
+  "n_impostor": 2000,
+  "EER": 0.01749999999999998,
+  "eer_threshold": 0.35288044810295105,
+  "embed_seconds_per_file": 0.6666122821232037,
+  "threshold_source": "own EER",
+  "operating_point": {
+    "FAR": 0.0175,
+    "FRR": 0.0175,
+    "accuracy": 0.9825,
+    "threshold": 0.35288044810295105
+  }
+}
