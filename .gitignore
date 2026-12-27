@@ -6,3 +6,4 @@ pretrained_models/
 *.wav
 *.flac
 .env
+*.egg-info/
