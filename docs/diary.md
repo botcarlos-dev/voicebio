@@ -3,3 +3,10 @@
 ## Dia 1 (2026-12-21)
 - Modalidade escolhida: voz (verificação de orador), Python.
 - Criado o repositório e a estrutura inicial.
+
+## Dia 2-3: eficácia
+- Dataset: LibriSpeech dev-clean (calibração) e test-clean (resultado final), 40 oradores cada.
+- Trials: 2000 genuínos + 2000 impostores por conjunto, impostores do mesmo género (seed 42).
+- Modelo: ECAPA-TDNN pré-treinado (SpeechBrain), similaridade cosseno.
+- dev: EER 1.75%. test (threshold do dev): FAR 1.2%, FRR 2.75%, accuracy 98.0%.
+- Limitação: pares genuínos podem partilhar sessão/microfone, o que favorece a classe genuína.
