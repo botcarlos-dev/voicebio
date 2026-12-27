@@ -7,3 +7,4 @@ pretrained_models/
 *.flac
 .env
 *.egg-info/
+*.egg-info/
