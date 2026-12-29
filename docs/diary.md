@@ -10,3 +10,8 @@
 - Modelo: ECAPA-TDNN pré-treinado (SpeechBrain), similaridade cosseno.
 - dev: EER 1.75%. test (threshold do dev): FAR 1.2%, FRR 2.75%, accuracy 98.0%.
 - Limitação: pares genuínos podem partilhar sessão/microfone, o que favorece a classe genuína.
+
+## Dia 4-5: (28-12-2026 / 29-12-2026)
+- Gravações próprias (3 enrolamento, 20 genuínas) e 20 replays (colunas do portátil + microfone).
+- Resultados em results/replay.json.
+- Limitação: enrolamento e testes na mesma sessão/microfone, o que favorece os genuínos.
