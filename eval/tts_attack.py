@@ -23,7 +23,7 @@ def main():
     thr = default_threshold()
     template = store.load_template(args.user)
     emb = Embedder()
-    files = sorted(glob.glob("data/own/tts/t*.wav"))
+    files = sorted(glob.glob("data/own/tts/t[0-9]*.wav"))
     scores = np.array([cosine(template, emb.embed_file(f)) for f in files])
     k = int((scores >= thr).sum())
     res = {
