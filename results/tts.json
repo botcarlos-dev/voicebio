@@ -1,0 +1,15 @@
+{
+  "attack": "tts_voice_cloning_xtts_v2",
+  "threshold": 0.35288044810295105,
+  "user": "carlos",
+  "n": 21,
+  "accepted": 21,
+  "acceptance_rate": 1.0,
+  "ci95_wilson": [
+    0.8453561767357979,
+    0.9999999999999998
+  ],
+  "score_mean": 0.48343257251239957,
+  "score_min": 0.42543482780456543,
+  "score_max": 0.5820121765136719
+}

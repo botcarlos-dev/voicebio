@@ -15,3 +15,13 @@
 - Gravações próprias (3 enrolamento, 20 genuínas) e 20 replays (colunas do portátil + microfone).
 - Resultados em results/replay.json.
 - Limitação: enrolamento e testes na mesma sessão/microfone, o que favorece os genuínos.
+
+## Dia 5: 30-12-2026
+- XTTS v2 (coqui-tts) num venv separado (.venv-tts) para não afetar as dependências do sistema.
+- 20 frases clonadas a partir de um clip de ~10 s da vítima (pior caso: mesmo canal do enrolamento).
+- Resultados em results/tts.json.
+
+## Dia 5: 30-12-2026
+- XTTS v2 (coqui-tts) num venv separado (.venv-tts) para não afetar as dependências do sistema.
+- 20 frases clonadas a partir de um clip de ~10 s da vítima (pior caso: mesmo canal do enrolamento).
+- Resultados em results/tts.json.

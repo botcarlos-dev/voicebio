@@ -8,3 +8,4 @@ pretrained_models/
 .env
 *.egg-info/
 *.egg-info/
+.venv-tts/
