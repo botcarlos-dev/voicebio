@@ -35,6 +35,7 @@ def main():
         secs.append((time.perf_counter() - t0) / len(files))
         print(f"{name}: {len(files)} ficheiros", flush=True)
 
+    np.savez("results/antispoof_scores.npz", **scores)
     thr = float(np.percentile(scores["bonafide_calib_dev"], 1))
     out = {"threshold": thr, "rule": "percentil 1 dos scores genuinos do dev-clean",
            "seconds_per_file_mean": float(np.mean(secs)), "groups": {}}

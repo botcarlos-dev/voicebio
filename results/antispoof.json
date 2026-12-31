@@ -1,7 +1,7 @@
 {
   "threshold": -2.6101898837089537,
   "rule": "percentil 1 dos scores genuinos do dev-clean",
-  "seconds_per_file_mean": 0.42784552833931233,
+  "seconds_per_file_mean": 0.567524883131995,
   "groups": {
     "bonafide_calib_dev": {
       "n": 300,
