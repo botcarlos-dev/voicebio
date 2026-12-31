@@ -1,0 +1,41 @@
+{
+  "n": 20,
+  "verifier_threshold": 0.35288044810295105,
+  "detector_threshold": -1.0461623191833493,
+  "detector_percentile_from_dev_bonafide": 5,
+  "verifier_accepts": {
+    "count": 20,
+    "rate": 1.0,
+    "ci95_wilson": [
+      0.8388698745050667,
+      0.9999999999999998
+    ]
+  },
+  "detector_passes": {
+    "count": 10,
+    "rate": 0.5,
+    "ci95_wilson": [
+      0.2992949144298199,
+      0.70070508557018
+    ]
+  },
+  "attack_success_combined": {
+    "count": 10,
+    "rate": 0.5,
+    "ci95_wilson": [
+      0.2992949144298199,
+      0.70070508557018
+    ]
+  },
+  "verifier_score": [
+    0.47484567761421204,
+    0.565095280110836,
+    0.6812562346458435
+  ],
+  "detector_score": [
+    -2.918299913406372,
+    -1.08638084679842,
+    1.296832799911499
+  ],
+  "reference_dev_clones_detector_pass_same_threshold": 0.1
+}
