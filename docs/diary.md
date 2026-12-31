@@ -26,3 +26,9 @@
 - Detetor pré-treinado como segunda barreira; threshold fixado só com áudio genuíno (percentil 1 do dev-clean).
 - Genuíno LibriSpeech passa 99%, as minhas gravações 100%; replay passa 5% (1/20); TTS passa 80% (16/20).
 - Limitações: n=20, uma voz; o replay pode ser detetado por degradação do canal; AASIST treinado em síntese antiga.
+
+## Dia 7: (31-12-2026)
+- Análise de sensibilidade (results/antispoof_sensitivity.json): o percentil 5% do áudio genuíno do dev-clean
+  é o ponto de operação escolhido (rejeita ~5% dos genuínos), mas escolhido com os ataques de desenvolvimento à vista.
+- Para validar sem enviesamento: 20 clones novos (frases diferentes, referência e2.wav).
+  O threshold fica fixo no valor do percentil 5% e não é reajustado depois de ver estes resultados.
