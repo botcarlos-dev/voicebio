@@ -21,3 +21,8 @@
 - 20 frases clonadas a partir de um clip de ~10 s da vítima (pior caso: mesmo canal do enrolamento).
 - Resultados em results/tts.json.
 
+
+## Dia 6-7: (30-12-2026 / 31-12-2026)
+- Detetor pré-treinado como segunda barreira; threshold fixado só com áudio genuíno (percentil 1 do dev-clean).
+- Genuíno LibriSpeech passa 99%, as minhas gravações 100%; replay passa 5% (1/20); TTS passa 80% (16/20).
+- Limitações: n=20, uma voz; o replay pode ser detetado por degradação do canal; AASIST treinado em síntese antiga.

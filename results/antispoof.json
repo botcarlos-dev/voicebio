@@ -1,0 +1,47 @@
+{
+  "threshold": -2.6101898837089537,
+  "rule": "percentil 1 dos scores genuinos do dev-clean",
+  "seconds_per_file_mean": 0.42784552833931233,
+  "groups": {
+    "bonafide_calib_dev": {
+      "n": 300,
+      "passed_detector": 297,
+      "pass_rate": 0.99,
+      "score_mean": 1.9527543107916912,
+      "score_min": -4.684857368469238,
+      "score_max": 5.301528453826904
+    },
+    "bonafide_test": {
+      "n": 300,
+      "passed_detector": 297,
+      "pass_rate": 0.99,
+      "score_mean": 1.778507845563193,
+      "score_min": -2.8685810565948486,
+      "score_max": 4.5965447425842285
+    },
+    "own_genuine": {
+      "n": 20,
+      "passed_detector": 20,
+      "pass_rate": 1.0,
+      "score_mean": 1.1279132828116416,
+      "score_min": 0.42283907532691956,
+      "score_max": 1.5046552419662476
+    },
+    "attack_replay": {
+      "n": 20,
+      "passed_detector": 1,
+      "pass_rate": 0.05,
+      "score_mean": -3.2633095026016234,
+      "score_min": -3.8889811038970947,
+      "score_max": -2.5929605960845947
+    },
+    "attack_tts": {
+      "n": 20,
+      "passed_detector": 16,
+      "pass_rate": 0.8,
+      "score_mean": -1.7700108677148818,
+      "score_min": -3.1475555896759033,
+      "score_max": 1.8574676513671875
+    }
+  }
+}
