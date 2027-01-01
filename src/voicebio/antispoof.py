@@ -39,3 +39,9 @@ class SpoofDetector:
         x = _fix_length(load_audio(path).squeeze(0).numpy())
         _, out = self.model(torch.from_numpy(x).unsqueeze(0))
         return float(out[0, 1])
+
+
+def default_threshold(percentile: float = 5.0) -> float:
+    """Threshold do detetor: percentil dos scores genuínos do dev-clean (fixado antes dos ataques held-out)."""
+    scores = np.load("results/antispoof_scores.npz")["bonafide_calib_dev"]
+    return float(np.percentile(scores, percentile))

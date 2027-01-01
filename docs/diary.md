@@ -32,3 +32,10 @@
   é o ponto de operação escolhido (rejeita ~5% dos genuínos), mas escolhido com os ataques de desenvolvimento à vista.
 - Para validar sem enviesamento: 20 clones novos (frases diferentes, referência e2.wav).
   O threshold fica fixo no valor do percentil 5% e não é reajustado depois de ver estes resultados.
+
+## 2027-01-01:
+- Held-out (20 clones novos, referência e2, percentil 5% congelado): verificador aceita 100%, detetor deixa passar 50% (IC95% [30%, 70%]); sucesso do ataque combinado 50%.
+- Nos clones de desenvolvimento o mesmo threshold dava 10%: o ponto de operação escolhido com os ataques à vista estava otimista.
+- Mudaram referência e frases em simultâneo, pelo que não se isola a causa da diferença.
+- Conclusão: o detetor reduz o sucesso do TTS de 100% para ~50%, sem o eliminar. Desafio-resposta não ajuda contra TTS (o clone fala qualquer frase); fica como trabalho futuro (detetor treinado com síntese moderna).
+- API: verificação passa a exigir verificador E detetor; resposta só com aceite/rejeitado (sem score).

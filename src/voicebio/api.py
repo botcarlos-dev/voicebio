@@ -1,7 +1,8 @@
-"""API REST (FastAPI) de enrolamento e verificação por voz.
+"""API REST (FastAPI) de enrolamento e verificação por voz, servida por HTTPS.
 
-Servida por HTTPS (TLS). O áudio recebido é processado num ficheiro temporário
-que é apagado de imediato: o áudio bruto nunca fica guardado, só o template cifrado.
+- O áudio é processado num ficheiro temporário apagado de imediato (nunca fica guardado).
+- Verificação = verificador de voz E detetor de spoofing (AASIST). A resposta só diz
+  aceite/rejeitado: sem score nem motivo, para não dar feedback a quem tenta enganar o sistema.
 """
 import os
 import tempfile
@@ -13,26 +14,28 @@ import numpy as np
 from cryptography.exceptions import InvalidTag
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 
-from . import store
+from . import antispoof, store
 from .cli import default_threshold
 from .embedder import Embedder, cosine
 
-MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB por ficheiro
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_ENROLL_FILES = 10
-_lock = threading.Lock()  # o modelo é partilhado entre pedidos
+_lock = threading.Lock()  # os modelos são partilhados entre pedidos
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.embedder = Embedder()
+    app.state.detector = antispoof.SpoofDetector()
     app.state.threshold = default_threshold()
+    app.state.spoof_threshold = antispoof.default_threshold()
     yield
 
 
 app = FastAPI(title="voicebio", lifespan=lifespan)
 
 
-def _embed(upload: UploadFile) -> np.ndarray:
+def _process(upload: UploadFile, spoof_check: bool):
     raw = upload.file.read(MAX_UPLOAD_BYTES + 1)
     if len(raw) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "ficheiro demasiado grande (máx. 5 MB)")
@@ -42,9 +45,11 @@ def _embed(upload: UploadFile) -> np.ndarray:
             f.write(raw)
         try:
             with _lock:
-                return app.state.embedder.embed_file(path)
+                emb = app.state.embedder.embed_file(path)
+                spoof = app.state.detector.score_file(path) if spoof_check else None
         except Exception:
             raise HTTPException(400, "áudio inválido ou formato não suportado")
+        return emb, spoof
     finally:
         os.unlink(path)
 
@@ -58,7 +63,7 @@ def health():
 def enroll(user_id: str = Form(...), files: list[UploadFile] = File(...)):
     if not 1 <= len(files) <= MAX_ENROLL_FILES:
         raise HTTPException(422, f"enviar entre 1 e {MAX_ENROLL_FILES} ficheiros")
-    embs = [_embed(f) for f in files]
+    embs = [_process(f, spoof_check=False)[0] for f in files]
     template = np.mean(embs, axis=0)
     template /= np.linalg.norm(template) + 1e-12
     try:
@@ -79,10 +84,8 @@ def verify(user_id: str = Form(...), file: UploadFile = File(...)):
         raise HTTPException(404, "utilizador não registado")
     except InvalidTag:
         raise HTTPException(500, "template corrompido ou adulterado")
-    score = cosine(template, _embed(file))
-    return {
-        "user_id": user_id,
-        "accepted": bool(score >= app.state.threshold),
-        "score": round(score, 4),
-        "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
-    }
+    emb, spoof = _process(file, spoof_check=True)
+    accepted = bool(cosine(template, emb) >= app.state.threshold
+                    and spoof >= app.state.spoof_threshold)
+    return {"user_id": user_id, "accepted": accepted,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1)}
