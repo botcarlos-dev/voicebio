@@ -1,4 +1,7 @@
-"""CLI: voicebio enroll <user> <audio...> | voicebio verify <user> <audio> | voicebio users"""
+"""CLI de administração local: voicebio enroll|verify|delete|users.
+
+Nota: o CLI mostra o score (é uma ferramenta local de desenvolvimento); a API não.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -6,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .embedder import Embedder, cosine
-from .store import list_users, load_template, save_template
+from .store import delete_template, list_users, load_template, save_template
 
 FALLBACK_THRESHOLD = 0.35
 
@@ -31,12 +34,18 @@ def main():
     v.add_argument("audio")
     v.add_argument("--threshold", type=float, default=None)
 
-    sub.add_parser("users", help="listar utilizadores registados")
+    d = sub.add_parser("delete", help="apagar o template de um utilizador")
+    d.add_argument("user")
+
+    sub.add_parser("users", help="listar pseudónimos dos utilizadores registados")
 
     args = ap.parse_args()
 
     if args.cmd == "users":
         print("\n".join(list_users()) or "(sem utilizadores)")
+        return
+    if args.cmd == "delete":
+        print("apagado" if delete_template(args.user) else "utilizador não encontrado")
         return
 
     emb = Embedder()
